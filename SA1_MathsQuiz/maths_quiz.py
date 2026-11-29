@@ -15,11 +15,15 @@ dark_sage = "#4B5945"
 ink = "#39352E"
 brown = "#695642"
 
-# Track quiz progress
+# Track the quizes progress
 score = 0
 question_number = 0
 attempt = 1
 difficulty = ""
+num1 = 0
+num2 = 0
+operation = ""
+correct_answer = 0
 
 # Create frames for different screens
 menu_frame = Frame(root, bg=bg)
@@ -51,6 +55,25 @@ def startQuiz(level):
     global difficulty
     difficulty = level
     switch_frame(quiz_frame)
+    displayProblem()
+
+# Ths generates the next question
+def displayProblem():
+    global num1, num2, operation, correct_answer
+
+    num1 = randomInt(difficulty)
+    num2 = randomInt(difficulty)
+    operation = decideOperation()
+
+    if operation == "-" and num2 > num1:
+        num1, num2 = num2, num1
+
+    if operation == "+":
+        correct_answer = num1 + num2
+    else:
+        correct_answer = num1 - num2
+
+    question_label.config(text=f"{num1} {operation} {num2}")
 
 
 # Menu screen
@@ -94,12 +117,12 @@ button_advanced = Button(
 )
 button_advanced.pack(pady=8)
 
-# Temporary quiz screen
-quiz_title = Label(
-    quiz_frame, text="Quiz Screen",
-    font=("Georgia", 24), bg=bg, fg=brown
+# Quiz screen
+question_label = Label(
+    quiz_frame, text="",
+    font=("Georgia", 22, "bold"), bg=bg, fg=brown
 )
-quiz_title.pack(pady=50)
+question_label.pack(pady=50)
 
 home_button = Button(
     quiz_frame, text="Home",
