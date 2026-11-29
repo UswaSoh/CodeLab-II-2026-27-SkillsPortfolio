@@ -31,12 +31,27 @@ def switch_frame(frame):
     menu_frame.pack_forget()
     quiz_frame.pack_forget()
     result_frame.pack_forget()
-
     frame.pack(fill="both", expand=True)
 
+# Generate numbers based on difficulty level 
+def randomInt(difficulty):
+    if difficulty == "Easy":
+        return random.randint(0, 9)
+    elif difficulty == "Moderate":
+        return random.randint(10, 99)
+    else:
+        return random.randint(1000, 9999)
+
+#  Randomly pick addition or subtraction 
+def decideOperation():
+    return random.choice(["+", "-"])
+
 # Open quiz screen
-def startQuiz():
+def startQuiz(level):
+    global difficulty
+    difficulty = level
     switch_frame(quiz_frame)
+
 
 # Menu screen
 title_label = Label(
@@ -61,21 +76,21 @@ mode_label.pack(pady=25)
 button_easy = Button(
     menu_frame, text="Easy", width=20, height=2,
     bg=sage, fg="white", font=("Georgia", 12),
-    command=startQuiz
+    command=lambda: startQuiz("Easy")
 )
 button_easy.pack(pady=8)
 
 button_moderate = Button(
     menu_frame, text="Moderate", width=20, height=2,
     bg=sage, fg="white", font=("Georgia", 12),
-    command=startQuiz
+    command=lambda: startQuiz("Moderate")
 )
 button_moderate.pack(pady=8)
 
 button_advanced = Button(
     menu_frame, text="Advanced", width=20, height=2,
     bg=dark_sage, fg="white", font=("Georgia", 12),
-    command=startQuiz,
+    command=lambda: startQuiz("Advanced")
 )
 button_advanced.pack(pady=8)
 
@@ -91,11 +106,6 @@ home_button = Button(
     command=lambda: switch_frame(menu_frame)
 )
 home_button.pack(pady=10)
-
-# Open quiz screen
-def startQuiz():
-    switch_frame(quiz_frame)
-
 
 menu_frame.pack(fill="both", expand=True)
 
