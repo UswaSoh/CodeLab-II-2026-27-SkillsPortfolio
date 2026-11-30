@@ -57,9 +57,54 @@ def startQuiz(level):
     switch_frame(quiz_frame)
     displayProblem()
 
+# Check the user's answer
+def submitAnswer():
+    global score, attempt
+
+    user_answer = answer_entry.get()
+
+    if not user_answer.isdigit():
+        feedback_label.config(text="Please enter a whole number.")
+        return
+
+    if int(user_answer) == correct_answer:
+        if attempt == 1:
+            score += 10
+        else:
+            score += 5
+
+        feedback_label.config(text="Correct! Well done.")
+        finishQuestion()
+
+    else:
+        if attempt == 1:
+            attempt = 2
+            feedback_label.config(text="Incorrect! Try again.")
+        else:
+            feedback_label.config(
+                text=f"Incorrect! The answer was {correct_answer}."
+            )
+            finishQuestion()
+
+
+# Finish the current question
+def finishQuestion():
+    answer_entry.config(state="disabled")
+    submit_button.config(
+        text="Next Question",
+        command=displayProblem
+    )
+
 # Ths generates the next question
 def displayProblem():
     global num1, num2, operation, correct_answer
+    global attempt
+
+    attempt = 1
+    answer_entry.config(state="normal")
+    answer_entry.delete(0, END)
+    feedback_label.config(text="")
+    submit_button.config(text="Submit Answer", command=submitAnswer)
 
     num1 = randomInt(difficulty)
     num2 = randomInt(difficulty)
@@ -123,6 +168,34 @@ question_label = Label(
     font=("Georgia", 22, "bold"), bg=bg, fg=brown
 )
 question_label.pack(pady=50)
+
+# Answer input
+answer_entry = Entry(
+    quiz_frame, font=("Georgia", 16), justify="center"
+)
+answer_entry.pack(pady=15)
+
+# Feedback message
+feedback_label = Label(
+    quiz_frame, text="", font=("Georgia", 12),
+    bg=bg, fg=ink
+)
+feedback_label.pack(pady=10)
+
+# Score display
+score_label = Label(
+    quiz_frame, text="Score: 0",
+    font=("Georgia", 12), bg=bg, fg=dark_sage
+)
+score_label.pack(pady=10)
+
+# Submit button
+submit_button = Button(
+    quiz_frame, text="Submit Answer",
+    font=("Georgia", 12), bg=sage, fg="white"
+)
+submit_button.pack(pady=10)
+submit_button.config(command=submitAnswer)
 
 home_button = Button(
     quiz_frame, text="Home",
