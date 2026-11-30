@@ -89,3 +89,149 @@ def showPunchline():
 # Close window and exit app
 def quitApp():
     root.destroy()
+# Draw smooth rounded rectangle on canvas
+def roundedRect(x1, y1, x2, y2, radius, fill):
+    points = [
+        x1 + radius, y1,
+        x2 - radius, y1,
+        x2, y1,
+        x2, y1 + radius,
+        x2, y2 - radius,
+        x2, y2,
+        x2 - radius, y2,
+        x1 + radius, y2,
+        x1, y2,
+        x1, y2 - radius,
+        x1, y1 + radius,
+        x1, y1
+    ]
+
+    canvas.create_polygon(
+        points,
+        smooth=True,
+        fill=fill,
+        outline=dark_blue,
+        width=4
+    )
+
+# Place header label over canvas
+title_label = tk.Label(
+    root,
+    text="THE MINION MACHINE",
+    font=("Arial", 18, "bold"),
+    bg=butter,
+    fg=dark_blue,
+    padx=10,
+    pady=5
+)
+
+canvas.create_window(300, 130, window=title_label)
+
+# Flat start button over canvas
+start_button = tk.Button(
+    root,
+    text="Alexa, Tell Me a Joke!",
+    command=startQuiz,
+    font=("Arial", 12, "bold"),
+    bg=blue,
+    fg="white",
+    activebackground=dark_blue,
+    activeforeground="white",
+    relief="flat",
+    bd=0,
+    highlightthickness=0,
+    padx=18,
+    pady=9
+)
+
+canvas.create_window(300, 180, window=start_button)
+
+# Button to reveal punchline text
+punchline_button = tk.Button(
+    root,
+    text="Show Punchline",
+    command=showPunchline,
+    font=("Arial", 12, "bold"),
+    bg=dark_blue,
+    fg="white",
+    activebackground=blue,
+    activeforeground="white",
+    relief="flat",
+    bd=0,
+    highlightthickness=0,
+    padx=15,
+    pady=8
+)
+
+canvas.create_window(210, 515, window=punchline_button)
+
+# Draw card background behind joke labels
+roundedRect(65, 215, 535, 470, 40, butter)
+
+# Wrapped setup text label
+setup_label = tk.Label(
+    root,
+    text="Press Alexa to start!",
+    font=("Arial", 16, "bold"),
+    bg=butter,
+    fg=dark_blue,
+    wraplength=390,
+    justify="center"
+)
+
+canvas.create_window(300, 300, window=setup_label)
+
+# Wrapped punchline text label
+punchline_label = tk.Label(
+    root,
+    text="",
+    font=("Arial", 14),
+    bg=butter,
+    fg=ink,
+    wraplength=390,
+    justify="center"
+)
+
+canvas.create_window(300, 380, window=punchline_label)
+
+# Disabled until quiz starts
+next_button = tk.Button(
+    root,
+    text="Next Question",
+    command=nextJoke,
+    font=("Arial", 12, "bold"),
+    bg=blue,
+    fg="white",
+    activebackground=dark_blue,
+    activeforeground="white",
+    relief="flat",
+    bd=0,
+    highlightthickness=0,
+    padx=15,
+    pady=8,
+    state="disabled"
+)
+
+canvas.create_window(390, 515, window=next_button)
+
+# Exit button at bottom center
+quit_button = tk.Button(
+    root,
+    text="Quit",
+    command=quitApp,
+    font=("Arial", 12, "bold"),
+    bg="#555555",
+    fg="white",
+    activebackground="#333333",
+    activeforeground="white",
+    relief="flat",
+    bd=0,
+    highlightthickness=0,
+    padx=20,
+    pady=8
+)
+
+canvas.create_window(300, 585, window=quit_button)
+
+# Start Tkinter event loop
+root.mainloop()
