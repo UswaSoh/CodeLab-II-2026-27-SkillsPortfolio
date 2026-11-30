@@ -48,9 +48,15 @@ def displayMenu():
     score_label.config(text="Score: 0")
     switch_frame(menu_frame)
 
-# Return to menu from active quiz
+# Confirm before leaving an active quiz
 def goHome():
-    displayMenu()
+    answer = messagebox.askyesno(
+        "Return to Menu",
+        "Are you sure you want to leave this quiz?"
+    )
+
+    if answer:
+        displayMenu()
 
 # Generate numbers based on difficulty level 
 def randomInt(difficulty):
@@ -171,11 +177,17 @@ def calculateGrade():
     else:
         return "F"
 
-# Display final results
+# Display final results and completion message
 def displayResults():
     grade = calculateGrade()
     result_score_label.config(text=f"Your Score: {score}/100")
     result_grade_label.config(text=f"Grade: {grade}")
+
+    messagebox.showinfo(
+        "Quiz Complete!",
+        f"You finished the quiz!\n\nYour score: {score}/100\nYour grade: {grade}"
+    )
+
     switch_frame(result_frame)
 
 # Initialize new 10-question session
