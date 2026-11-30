@@ -1,22 +1,22 @@
 from tkinter import *
-from tkinter import messagebox
-import random
+from tkinter import messagebox# used for the pop up message
+import random # used to generate our random numbers
 root = Tk()
-root.iconbitmap("SA1_MathsQuiz/math.ico")
+root.iconbitmap("SA1_MathsQuiz/math.ico")# the file logo- its a calculator
 root.title("Maths Quiz: SA 1")
 root.geometry("500x500")
 root.config(bg="#F3EBDD")
 root.resizable(False, False)
 
 # Warm earthy palette for the elements
-bg = "#F3EBDD"
+bg = "#F3EBDD" # wanted the code to have a calm bg so it does not get too overwhelming
 panel = "#E5D8C3"
 sage = "#78866B"
 dark_sage = "#4B5945"
 ink = "#39352E"
 brown = "#695642"
 
-# Track the quizes progress throughout
+# Track the quizes progress throughout 
 score = 0
 question_number = 0
 attempt = 1
@@ -27,19 +27,19 @@ operation = ""
 correct_answer = 0
 finished = False
 
-# Seperate frames for each screen
+# Seperate frames for each screen 
 menu_frame = Frame(root, bg=bg)
 quiz_frame = Frame(root, bg=bg)
 result_frame = Frame(root, bg=bg)
 
-# Switch between screens
+# Switching between screens
 def switch_frame(frame):
     menu_frame.pack_forget()
     quiz_frame.pack_forget()
     result_frame.pack_forget()
     frame.pack(fill="both", expand=True)
 
-# Reset counters and show main menu
+# Reset counters and show main menu (goes back to homepage)
 def displayMenu():
     global score, question_number, finished
     score = 0
@@ -48,17 +48,16 @@ def displayMenu():
     score_label.config(text="Score: 0")
     switch_frame(menu_frame)
 
-# Confirm before leaving an active quiz
+# Confirm before leaving an active quiz this is where the pop up message is used
 def goHome():
     answer = messagebox.askyesno(
         "Return to Menu",
         "Are you sure you want to leave this quiz?"
     )
-
     if answer:
         displayMenu()
 
-# Generate numbers based on difficulty level 
+# Generate numbers based on difficulty level- where random numbers is used
 def randomInt(difficulty):
     if difficulty == "Easy":
         return random.randint(0, 9)
@@ -75,7 +74,7 @@ def decideOperation():
 def isCorrect(user_answer, correct_answer):
     return user_answer == correct_answer
 
-# This generates the next question
+# This generates the next question once the button is pressed 
 def displayProblem():
     global num1, num2, operation, correct_answer
     global attempt, question_number, finished
@@ -96,7 +95,7 @@ def displayProblem():
     num1 = randomInt(difficulty)
     num2 = randomInt(difficulty)
     operation = decideOperation()
-    # Swap operations to avoid negative differences
+    # Swap operations to avoid negative differences(this is to avoid overcomplicating the answers)
     if operation == "-" and num2 > num1:
         num1, num2 = num2, num1
 
@@ -111,7 +110,7 @@ def displayProblem():
     answer_entry.focus()
     submit_button.config(text="Submit")
 
-# Check the user's answer
+# Check the user's answer (used to cross check and then decide whether to proceed forward with it or to give another chance)
 def submitAnswer():
     global score, attempt, finished
 
@@ -121,7 +120,6 @@ def submitAnswer():
         else:
             displayProblem()
         return
-
     try:
         user_answer = int(answer_entry.get())
     except ValueError:
@@ -162,7 +160,7 @@ def finishQuestion():
     else:
         submit_button.config(text="Next Question")
 
-# Calculate the final grade
+# Calculate the final grade(just for the results page)
 def calculateGrade():
     if score >= 90:
         return "A+"
@@ -204,18 +202,19 @@ def startQuiz(level):
     displayProblem()
 
 #--------- Menu screen ----------
+#Designing the User Interface and deciding which fonts to match the theme
 title_label = Label(
     menu_frame, text="Maths Quiz",
     font=("Georgia", 25, "bold"), bg=bg, fg=brown
 )
 title_label.pack(pady=(55, 10))
-
+# the Intro to the Quizz!!
 intro_label = Label(
     menu_frame, text="Hope you have fun solving this quiz!",
     font=("Georgia", 12, "italic"), bg=bg, fg=ink
 )
 intro_label.pack(pady=5)
-
+#This is just for the extra readibility
 mode_label = Label(
     menu_frame, text="Select your difficulty level",
     font=("Georgia", 15), bg=bg, fg=ink
@@ -223,20 +222,21 @@ mode_label = Label(
 mode_label.pack(pady=25)
 
 # Difficulty selector buttons
+#EASY MODEEE
 button_easy = Button(
     menu_frame, text="Easy (Single Digit)", width=20, height=2,
     bg=sage, fg="white", font=("Georgia", 12),
     command=lambda: startQuiz("Easy")
 )
 button_easy.pack(pady=8)
-
+#MODERATE MODEE
 button_moderate = Button(
     menu_frame, text="Moderate (Double Digit)", width=20, height=2,
     bg=sage, fg="white", font=("Georgia", 12),
     command=lambda: startQuiz("Moderate")
 )
 button_moderate.pack(pady=8)
-
+#ADVANCE MODE
 button_advanced = Button(
     menu_frame, text="Advanced (Four Digit)", width=20, height=2,
     bg=dark_sage, fg="white", font=("Georgia", 12),
@@ -244,14 +244,14 @@ button_advanced = Button(
 )
 button_advanced.pack(pady=8)
 
-# Quiz screen
+# ------Quiz screen-------
 # Question progress
 progress_label = Label(
     quiz_frame, text="", font=("Georgia", 13),
     bg=bg, fg=brown
 )
 progress_label.pack(pady=(25, 5))
-#score display
+#score display- following the same typography here as well
 score_label = Label(
     quiz_frame, text="Score: 0",
     font=("Georgia", 13),
@@ -266,7 +266,7 @@ question_label = Label(
 )
 question_label.pack(pady=15)
 
-# Answer input
+# Numeric answer input field
 answer_entry = Entry(
     quiz_frame, font=("Georgia", 16), justify="center"
 )
@@ -286,7 +286,7 @@ submit_button = Button(
     command=submitAnswer
 )
 submit_button.pack(pady=(0, 15))
-
+#home Button
 home_button = Button(
     quiz_frame, text="Home", width=12,
     bg=panel, fg=ink, font=("Georgia", 11),
@@ -294,7 +294,7 @@ home_button = Button(
 )
 home_button.pack(pady=10)
 
-# Results screen
+# ----Results screen------
 result_title = Label(
     result_frame, text="Quiz Completed!",
     font=("Georgia", 25, "bold"), bg=bg, fg=brown
@@ -329,7 +329,5 @@ result_home_button = Button(
 )
 result_home_button.pack(pady=5)
 
-
 menu_frame.pack(fill="both", expand=True)
-
 root.mainloop()
