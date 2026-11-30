@@ -27,3 +27,65 @@ background_photo = ImageTk.PhotoImage(background_image)
 
 # Draw image anchored at top left
 canvas.create_image(0, 0, anchor="nw", image=background_photo)
+# Store loaded jokes and session flags
+jokes = []
+current_punchline = ""
+joke_started = False
+
+file_path = Path(__file__).parent / "randomJokes.txt"
+
+# Parse question and punchline pairs from file
+try:
+    with open(file_path, "r", encoding="utf-8") as file:
+        for line in file:
+            line = line.strip()
+
+            if "?" in line:
+                setup, punchline = line.split("?", 1)
+
+                # Trim leading dashes and extra spaces
+                setup = setup.lstrip("- ").strip()
+                punchline = punchline.strip()
+
+                jokes.append((setup + "?", punchline))
+
+except FileNotFoundError:
+    print("randomJokes.txt could not be found.")
+
+# Pick random joke and reset punchline display
+def loadJoke():
+    global current_punchline
+
+    if not jokes:
+        setup_label.config(text="No jokes could be loaded.")
+        return
+
+    setup, current_punchline = random.choice(jokes)
+
+    setup_label.config(text=setup)
+    punchline_label.config(text="")
+
+# Start first joke and toggle button states
+def startQuiz():
+    global joke_started
+
+    if not joke_started:
+        joke_started = True
+        loadJoke()
+
+        start_button.config(state="disabled")
+        next_button.config(state="normal")
+
+# Load another joke once session started
+def nextJoke():
+    if joke_started:
+        loadJoke()
+
+# Reveal punchline for current joke
+def showPunchline():
+    if current_punchline:
+        punchline_label.config(text=current_punchline)
+
+# Close window and exit app
+def quitApp():
+    root.destroy()
