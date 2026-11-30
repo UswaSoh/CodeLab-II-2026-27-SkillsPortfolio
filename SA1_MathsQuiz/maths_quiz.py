@@ -24,6 +24,7 @@ num1 = 0
 num2 = 0
 operation = ""
 correct_answer = 0
+finished = False
 
 # Create frames for different screens
 menu_frame = Frame(root, bg=bg)
@@ -52,14 +53,23 @@ def decideOperation():
 
 # Open quiz screen
 def startQuiz(level):
-    global difficulty
+    global difficulty, score, question_number, finished
+
     difficulty = level
+    score = 0
+    question_number = 0
+    finished = False
+    score_label.config(text="Score: 0")
+    submit_button.config(state="normal")
     switch_frame(quiz_frame)
     displayProblem()
 
 # Check the user's answer
 def submitAnswer():
-    global score, attempt
+    global score, attempt, finished
+
+    if finished:
+        return
 
     user_answer = answer_entry.get()
 
@@ -73,13 +83,16 @@ def submitAnswer():
         else:
             score += 5
 
+        score_label.config(text=f"Score: {score}")
         feedback_label.config(text="Correct! Well done.")
         finishQuestion()
 
     else:
         if attempt == 1:
             attempt = 2
+            answer_entry.delete(0, END)
             feedback_label.config(text="Incorrect! Try again.")
+
         else:
             feedback_label.config(
                 text=f"Incorrect! The answer was {correct_answer}."
@@ -88,19 +101,30 @@ def submitAnswer():
 
 
 # Finish the current question
+# Finish the current question
 def finishQuestion():
+    global finished
+
+    finished = True
     answer_entry.config(state="disabled")
     submit_button.config(
         text="Next Question",
         command=displayProblem
     )
-
-# Ths generates the next question
+    
+# This generates the next question
 def displayProblem():
     global num1, num2, operation, correct_answer
-    global attempt
+    global attempt, question_number, finished
 
+    if question_number == 10:
+        displayResults()
+        return
+
+    question_number += 1
     attempt = 1
+    finished = False
+
     answer_entry.config(state="normal")
     answer_entry.delete(0, END)
     feedback_label.config(text="")
@@ -120,6 +144,27 @@ def displayProblem():
 
     question_label.config(text=f"{num1} {operation} {num2}")
 
+# Calculate the final grade
+def calculateGrade():
+    if score >= 90:
+        return "A+"
+    elif score >= 80:
+        return "A"
+    elif score >= 70:
+        return "B"
+    elif score >= 60:
+        return "C"
+    elif score >= 50:
+        return "D"
+    else:
+        return "F"
+
+# Display final results
+def displayResults():
+    grade = calculateGrade()
+    result_score_label.config(text=f"Your Score: {score}/100")
+    result_grade_label.config(text=f"Grade: {grade}")
+    switch_frame(result_frame)
 
 # Menu screen
 title_label = Label(
@@ -202,6 +247,32 @@ home_button = Button(
     command=lambda: switch_frame(menu_frame)
 )
 home_button.pack(pady=10)
+
+# Results screen
+result_title = Label(
+    result_frame, text="Quiz Completed!",
+    font=("Georgia", 25, "bold"), bg=bg, fg=brown
+)
+result_title.pack(pady=(70, 20))
+
+result_score_label = Label(
+    result_frame, text="",
+    font=("Georgia", 18), bg=bg, fg=ink
+)
+result_score_label.pack(pady=15)
+
+result_grade_label = Label(
+    result_frame, text="",
+    font=("Georgia", 18, "bold"), bg=bg, fg=dark_sage
+)
+result_grade_label.pack(pady=15)
+
+result_home_button = Button(
+    result_frame, text="Return to Menu",
+    font=("Georgia", 12), bg=sage, fg="white",
+    command=lambda: switch_frame(menu_frame)
+)
+result_home_button.pack(pady=25)
 
 menu_frame.pack(fill="both", expand=True)
 
