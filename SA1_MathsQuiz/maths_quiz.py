@@ -3,12 +3,15 @@
 from tkinter import *
 from tkinter import messagebox# used for the pop up message
 import random # used to generate our random numbers
+from PIL import Image, ImageTk
+from pathlib import Path
 root = Tk()
 root.iconbitmap("SA1_MathsQuiz/math.ico")# the file logo- its a calculator
 root.title("Maths Quiz: SA 1")
 root.geometry("500x500")
 root.config(bg="#F3EBDD")
 root.resizable(False, False)
+
 
 # Warm earthy palette for the elements
 bg = "#F3EBDD" # wanted the code to have a calm bg so it does not get too overwhelming
@@ -33,6 +36,26 @@ finished = False
 menu_frame = Frame(root, bg=bg)
 quiz_frame = Frame(root, bg=bg)
 result_frame = Frame(root, bg=bg)
+
+# Homepage background image
+image_path = Path(__file__).parent / "maths_background.jpg"
+
+background_image = Image.open(image_path)
+background_image = background_image.resize((500, 500))
+background_photo = ImageTk.PhotoImage(background_image)
+
+background_label = Label(menu_frame, image=background_photo)
+background_label.place(x=0, y=0, relwidth=1, relheight=1)
+background_label.lower()
+
+#Quiz background image
+quiz_image = Image.open(Path(__file__).parent / "math_background.jpg")
+quiz_image = quiz_image.resize((500, 500))
+quiz_photo = ImageTk.PhotoImage(quiz_image)
+
+quiz_background_label = Label(quiz_frame, image=quiz_photo)
+quiz_background_label.place(x=0, y=0, relwidth=1, relheight=1)
+quiz_background_label.lower()
 
 # Switching between screens
 def switch_frame(frame):
