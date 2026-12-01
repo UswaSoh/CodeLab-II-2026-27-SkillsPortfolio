@@ -1,5 +1,5 @@
 # SA_1 Jokes by Alexa by Uswa Sohail 
-# This is the Ai Acknowledgement:  OpenAI ChatGPT used in certain areas of this code for help
+# This is the Ai Acknowledgement:  OpenAI ChatGPT was used in certain areas of this code for help
 import tkinter as tk
 import random #used to look through all of the jokes in our text file
 from pathlib import Path
@@ -34,7 +34,7 @@ current_punchline = ""
 joke_started = False
 file_path = Path(__file__).parent / "randomJokes.txt"
 
-# Parse question and punchline pairs from file
+# Parse question and punchline pairs from file- Ai was used to verify because it created an error 
 try:
     with open(file_path, "r", encoding="utf-8") as file:
         for line in file:
@@ -90,7 +90,7 @@ def quitApp():
     root.destroy()
 
 #-- Made a round cornered rectangle as it is not available otherwise- this is to match the minion goggles
-# Draw smooth rounded rectangle on canvas
+# Draw smooth rounded rectangle on canvas- used a reference round rectangle
 def roundedRect(x1, y1, x2, y2, radius, fill):
     points = [
         x1 + radius, y1, x2 - radius, y1,x2, y1,
