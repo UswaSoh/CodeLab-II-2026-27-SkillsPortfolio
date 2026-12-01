@@ -440,3 +440,201 @@ def show_details(event):
             )
             break
 
+
+# Main window
+root = tk.Tk()
+root.title("Student Manager")
+root.geometry("1050x720")
+root.minsize(850, 650)
+root.configure(bg=CREAM)
+
+
+# Load student records
+try:
+    students = load_students()
+
+except FileNotFoundError:
+    students = []
+
+    messagebox.showerror(
+        "File Missing",
+        "Could not find studentMarks.txt.\n"
+        "Place it in the same folder as this Python file."
+    )
+
+except ValueError:
+    students = []
+
+    messagebox.showerror(
+        "File Error",
+        "The student file contains invalid data."
+    )
+
+
+# Sidebar
+sidebar = tk.Frame(root, bg=GREEN, width=250)
+sidebar.pack(side="left", fill="y")
+# Keep fixed sidebar width instead of shrinking to children
+sidebar.pack_propagate(False)
+# Sidebar heading
+tk.Label(
+    sidebar,
+    text="STUDENT\nMANAGER",
+    font=("Georgia", 23, "bold"),bg=GREEN,fg=CREAM,justify="left"
+).pack(anchor="w", padx=20, pady=(22, 5))
+
+tk.Label(
+    sidebar,
+    text="Class marks overview", font=("Arial", 10), bg=GREEN, fg="#C5B99F"
+).pack(anchor="w", padx=20, pady=(0, 12))
+
+# Student selection drop-down
+tk.Label(
+    sidebar,
+    text="SELECT STUDENT", font=("Arial", 9, "bold"),bg=GREEN, fg="#C5B99F"
+).pack(anchor="w", padx=15, pady=(5, 5))
+
+student_dropdown = ttk.Combobox(
+    sidebar,
+    state="readonly",
+    width=25
+)
+student_dropdown.pack(fill="x", padx=15, pady=(0, 12))
+refresh_student_dropdown()
+# Menu buttons
+def menu_button(text, command):
+    button = tk.Button(
+        sidebar,
+        text=text,
+        command=command,
+        font=("Arial", 10, "bold"),
+        bg=OLIVE,
+        fg=CREAM,
+        activebackground="#82916A",
+        activeforeground=CREAM,
+        relief="flat",
+        anchor="w",
+        padx=12,
+        pady=7,
+        cursor="hand2"
+    )
+
+    button.pack(fill="x", padx=15, pady=3)
+
+
+menu_button("1. View all students", view_all)
+menu_button("2. View individual record", view_individual)
+menu_button("3. Highest total score", show_highest)
+menu_button("4. Lowest total score", show_lowest)
+menu_button("5. Sort records", sort_students)
+menu_button("6. Add student", add_student)
+menu_button("7. Delete student", delete_student)
+menu_button("8. Update student", update_student)
+
+# Quit button
+tk.Button(
+    sidebar,
+    text="Quit",
+    command=root.destroy,
+    bg=BROWN,
+    fg=CREAM,
+    activebackground="#96785F",
+    activeforeground=CREAM,
+    relief="flat",
+    font=("Arial", 10, "bold"),
+    cursor="hand2"
+).pack(side="bottom", fill="x", padx=15, pady=12)
+
+# Main results area
+main_area = tk.Frame(root, bg=CREAM)
+main_area.pack(
+    side="right",
+    fill="both",
+    expand=True,
+    padx=25,
+    pady=25
+)
+
+
+# Page heading
+title_label = tk.Label(
+    main_area,
+    text="All Student Records",
+    font=("Georgia", 21, "bold"),
+    bg=CREAM,
+    fg=GREEN
+)
+title_label.pack(anchor="w", pady=(0, 18))
+
+
+# Table styling
+style = ttk.Style()
+# Use clam theme so custom colors apply reliably
+style.theme_use("clam")
+
+style.configure(
+    "Treeview",
+    background=BEIGE,
+    fieldbackground=BEIGE,
+    foreground=DARK,
+    font=("Arial", 10),
+    rowheight=32
+)
+
+style.configure(
+    "Treeview.Heading",
+    background=GREEN,
+    foreground=CREAM,
+    font=("Arial", 10, "bold"),
+    padding=8
+)
+
+style.map(
+    "Treeview",
+    background=[("selected", OLIVE)],
+    foreground=[("selected", CREAM)]
+)
+
+
+# Student table
+columns = (
+    "name", "code", "coursework",
+    "exam", "percent", "grade"
+)
+
+table = ttk.Treeview(
+    main_area,
+    columns=columns,
+    show="headings",
+    selectmode="browse"
+)
+
+table.heading("name", text="Student Name")
+table.heading("code", text="Student No.")
+table.heading("coursework", text="Coursework /60")
+table.heading("exam", text="Exam /100")
+table.heading("percent", text="Overall %")
+table.heading("grade", text="Grade")
+
+table.column("name", width=160)
+table.column("code", width=90, anchor="center")
+table.column("coursework", width=110, anchor="center")
+table.column("exam", width=100, anchor="center")
+table.column("percent", width=100, anchor="center")
+table.column("grade", width=65, anchor="center")
+
+table.pack(fill="both", expand=True)
+
+# Bind double click on a row to open full student summary
+table.bind("<Double-1>", show_details)
+
+
+# Class summary
+summary_label = tk.Label(
+    main_area,
+    text="",
+    font=("Arial", 11, "bold"),
+    bg=GREEN,
+    fg=CREAM,
+    pady=12
+)
