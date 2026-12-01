@@ -38,3 +38,33 @@ class Student:
             return "D"
         else:
             return "F"
+# Load student records from the file
+def load_students():
+    student_list = []
+    with open(file_path, "r") as file:
+        lines = file.readlines()
+    # Skip first line since it holds record count
+    for line in lines[1:]:
+        data = line.strip().split(",")
+        if len(data) == 6:
+            try:
+                student = Student(
+                    data[0], data[1],
+                    int(data[2]), int(data[3]),
+                    int(data[4]), int(data[5])
+                )
+                student_list.append(student)
+            except ValueError:
+                continue
+    return student_list
+
+# Save student records to the file
+def save_students():
+    with open(file_path, "w") as file:
+        file.write(str(len(students)) + "\n")
+        for s in students:
+            file.write(
+                f"{s.code},{s.name},{s.marks[0]},"
+                f"{s.marks[1]},{s.marks[2]},{s.exam}\n"
+            )
+
