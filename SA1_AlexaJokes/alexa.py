@@ -6,6 +6,7 @@ from pathlib import Path
 from PIL import Image, ImageTk
 # Set up main window and lock size- so that the images dont change as well 
 root = tk.Tk()
+root.iconbitmap("SA1_AlexaJokes/minion.ico")
 root.title("Minion Joke Machine")
 root.geometry("600x750")
 root.resizable(False, False)
