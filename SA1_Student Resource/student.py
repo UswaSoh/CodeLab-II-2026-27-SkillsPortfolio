@@ -638,3 +638,10 @@ summary_label = tk.Label(
     fg=CREAM,
     pady=12
 )
+summary_label.pack(fill="x", pady=(15, 0))
+
+# Show the initial student records
+display_students(students)
+
+# Start the application
+root.mainloop()
