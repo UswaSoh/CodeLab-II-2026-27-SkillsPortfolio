@@ -148,7 +148,6 @@ punchline_button = tk.Button(
 )
 canvas.create_window(210, 515, window=punchline_button)
 
-
 #Adding dimensions to the buttons
 # Draw card background behind joke labels
 # Panel shadow
@@ -204,5 +203,5 @@ quit_button = tk.Button(
 )
 canvas.create_window(300, 585, window=quit_button)
 
-# Start Tkinter event loop
+# Start Tkinter loop
 root.mainloop()
