@@ -95,3 +95,26 @@ def get_selected_student():
     messagebox.showinfo("Not Found", "Student not found.")
     return None
 
+# Display records in the table
+def display_students(records, heading="All Student Records"):
+    title_label.config(text=heading)
+    # Clear old rows before inserting new ones
+    table.delete(*table.get_children())
+    for s in records:
+        table.insert("", tk.END, iid=s.code, values=(
+            s.name,
+            s.code,
+            f"{s.coursework_total()} / 60",
+            f"{s.exam} / 100",
+            f"{s.percentage():.1f}%",
+            s.grade()
+        ))
+    if students:
+        average = sum(s.percentage() for s in students) / len(students)
+    else:
+        average = 0
+    summary_label.config(
+        text=f"Class size: {len(students)}     |     "
+             f"Average percentage: {average:.1f}%"
+    )
+
