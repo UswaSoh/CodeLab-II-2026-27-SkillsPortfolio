@@ -1,3 +1,5 @@
+# SA_1 Jokes by Alexa by Uswa Sohail 
+# This is the Ai Acknowledgement:  OpenAI ChatGPT used in certain areas of this code for help
 import tkinter as tk
 import random #used to look through all of the jokes in our text file
 from pathlib import Path

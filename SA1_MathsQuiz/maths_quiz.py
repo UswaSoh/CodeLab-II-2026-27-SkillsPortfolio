@@ -1,3 +1,5 @@
+# SA_1 Maths Quiz by Uswa Sohail 
+# This is the Ai Acknowledgement:  OpenAI ChatGPT used in certain areas of this code for help
 from tkinter import *
 from tkinter import messagebox# used for the pop up message
 import random # used to generate our random numbers

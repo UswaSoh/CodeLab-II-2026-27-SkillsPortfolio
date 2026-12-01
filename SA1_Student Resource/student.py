@@ -1,7 +1,10 @@
+# SA_1 Student Manager by Uswa Sohail 
+# This is the Ai Acknowledgement:  OpenAI ChatGPT used in certain areas of this code for help
+
 import tkinter as tk
-from tkinter import ttk, messagebox # this for the pop- up messages
+from tkinter import ttk, messagebox # Used to display popup messages and warnings
 from pathlib import Path 
-# Colours the entire visual theme is based on these
+# Colour constants used throughout the interface
 GREEN = "#263D32"
 OLIVE = "#687653"
 BEIGE = "#E9E1D0"
@@ -11,7 +14,7 @@ DARK = "#39372F"
 # File location
 file_path = Path(__file__).parent / "studentMarks.txt"
 
-# Student class- main class and functions
+# Student class- main class, functions, student details and calculation methods
 class Student:
     def __init__(self, code, name, mark1, mark2, mark3, exam):
         self.code = code
