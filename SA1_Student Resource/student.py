@@ -68,3 +68,30 @@ def save_students():
                 f"{s.marks[1]},{s.marks[2]},{s.exam}\n"
             )
 
+# Refresh the student drop-down
+def refresh_student_dropdown():
+    student_options = [
+        f"{s.name} — {s.code}"
+        for s in students
+    ]
+
+    student_dropdown["values"] = student_options
+    student_dropdown.set("")
+
+# Find the student selected in the drop-down
+def get_selected_student():
+    selected = student_dropdown.get()
+    if selected == "":
+        messagebox.showwarning(
+            "Select Student",
+            "Please select a student from the drop-down."
+        )
+        return None
+    # Extract student code from display label
+    code = selected.split(" — ")[-1]
+    for s in students:
+        if s.code == code:
+            return s
+    messagebox.showinfo("Not Found", "Student not found.")
+    return None
+
