@@ -118,3 +118,39 @@ def display_students(records, heading="All Student Records"):
              f"Average percentage: {average:.1f}%"
     )
 
+
+# Option 1: View all students
+def view_all():
+    display_students(students)
+
+# Option 2: View an individual student
+def view_individual():
+    student = get_selected_student()
+    if student:
+        display_students([student], "Individual Student Record")
+
+# Option 3: Show the highest total score
+def show_highest():
+    if not students:
+        messagebox.showinfo("No Records", "There are no student records.")
+        return
+    highest = max(s.total() for s in students)
+    # Keep ties if multiple students share top score
+    results = [
+        s for s in students
+        if s.total() == highest
+    ]
+    display_students(results, "Highest Total Score")
+
+# Option 4: Show the lowest total score
+def show_lowest():
+    if not students:
+        messagebox.showinfo("No Records", "There are no student records.")
+        return
+    lowest = min(s.total() for s in students)
+    # Keep ties if multiple students share lowest score
+    results = [
+        s for s in students
+        if s.total() == lowest
+    ]
+    display_students(results, "Lowest Total Score")
